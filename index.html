@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulario de Registro de Despacho</title>
+<style>
+:root{--navy:#17324d;--blue:#245b83;--line:#d8e0e8;--muted:#667789;--bg:#f3f6f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:#1d2935}
+header{background:var(--navy);color:#fff;padding:22px max(18px,calc((100% - 1000px)/2))}
+header h1{margin:0;font-size:23px}header p{margin:6px 0 0;color:#dce7ef;font-size:13px}
+main{max-width:1000px;margin:24px auto;padding:0 16px 50px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px #19344d0a}
+h2{font-size:17px;margin:0 0 16px;color:var(--navy)}h3{font-size:15px;margin:0;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-size:12px;font-weight:700;color:#425466;margin-bottom:6px}
+input,textarea{width:100%;border:1px solid #cbd5df;border-radius:7px;padding:10px;font:14px Arial;background:#fff;color:#1d2935}
+textarea{min-height:80px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:7px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
+button.secondary{background:#e8eef3;color:var(--navy)}button.danger{background:#fff0f0;color:#a12c2c}
+.section{border:1px solid var(--line);border-radius:10px;padding:15px;margin-top:13px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:12px}
+.photo{border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}
+.photo img{width:100%;height:145px;object-fit:contain;background:#f5f6f7;border-radius:5px}
+.photo input{margin-top:8px}
+.photo .actions{margin-top:8px}
+.empty{font-size:13px;color:var(--muted);padding:12px;background:#f7f9fb;border-radius:7px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+#addSectionName{max-width:320px}
+footer{font-size:12px;color:var(--muted);text-align:center;margin:20px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:15px}header{padding:18px}}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff;color:#111;font-size:11px}
+ header{background:#fff!important;color:#111;padding:0 0 12px;border-bottom:2px solid #222}
+ header p{color:#444}
+ main{max-width:none;margin:0;padding:0}
+ .panel{box-shadow:none;border:0;border-radius:0;padding:12px 0;margin:0;border-bottom:1px solid #aaa;break-inside:auto}
+ .no-print,.actions,.hint{display:none!important}
+ h1{font-size:18px!important}h2{font-size:14px;margin-bottom:9px}
+ .grid{gap:8px}.grid>div{break-inside:avoid}
+ input,textarea{border:0;border-bottom:1px solid #aaa;border-radius:0;padding:4px 0;background:#fff}
+ textarea{min-height:35px}
+ .section{border:0;border-top:1px solid #777;border-radius:0;padding:10px 0;margin-top:8px;break-inside:avoid}
+ .section-head{margin-bottom:6px}
+ .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .photo{border:0;padding:5px;break-inside:avoid}
+ .photo img{height:170px;object-fit:contain;background:#fff}
+ .photo input{border:0;padding:3px 0;font-size:10px}
+ .photo .actions{display:none}
+ .empty{display:none}
+ footer{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>FORMULARIO DE REGISTRO DE DESPACHO</h1>
+ <p>Registro fotográfico de vehículo, contenedor y productos · Documento independiente</p>
+</header>
+<main>
+ <section class="panel">
+  <h2>1. Información general del despacho</h2>
+  <div class="grid">
+   <div><label>N.º de despacho</label><input id="dispatchNo" placeholder="Ej. DESP-0001"></div>
+   <div><label>Fecha del despacho</label><input id="dispatchDate" type="date"></div>
+   <div><label>Cliente / destinatario</label><input placeholder="Nombre del cliente"></div>
+   <div><label>Destino</label><input placeholder="Lugar de destino"></div>
+   <div><label>Conductor</label><input placeholder="Nombre del conductor"></div>
+   <div><label>Placa del vehículo</label><input placeholder="Placa"></div>
+   <div><label>N.º de contenedor</label><input placeholder="Identificación del contenedor"></div>
+   <div><label>Producto / mercancía</label><input placeholder="Descripción general"></div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>2. Registro fotográfico</h2>
+  <p class="hint">En el celular, pulsa “Tomar foto” para abrir la cámara. En computadora puedes seleccionar imágenes. Cada fotografía permite escribir su propio título o descripción.</p>
+  <div id="sections"></div>
+  <div class="actions no-print">
+   <input id="addSectionName" placeholder="Nombre de nueva sección">
+   <button type="button" class="secondary" id="addSection">＋ Agregar sección</button>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>3. Observaciones</h2>
+  <textarea placeholder="Escriba aquí cualquier observación relacionada con el despacho..."></textarea>
+ </section>
+ <section class="panel no-print">
+  <h2>4. Generar documento</h2>
+  <p class="hint">Al generar el PDF se abrirá la ventana de impresión del navegador. Selecciona “Guardar como PDF”. No se utiliza base de datos ni se envían las fotografías a ningún servidor.</p>
+  <div class="actions">
+   <button type="button" id="makePdf">Generar / Descargar PDF</button>
+   <button type="button" class="secondary" id="reset">Limpiar formulario</button>
+  </div>
+ </section>
+ <footer>Registro fotográfico de despacho</footer>
+</main>
+<script>
+const sectionsEl=document.getElementById('sections');
+const defaultSections=['Vehículo o contenedor','Placa e identificación del vehículo o contenedor','Vehículo o contenedor vacío','Productos en bodega'];
+let sectionCounter=0;
+document.getElementById('dispatchDate').value=new Date().toISOString().slice(0,10);
+function addSection(name){
+ const id=++sectionCounter;
+ const section=document.createElement('div');section.className='section';section.dataset.id=id;
+ const head=document.createElement('div');head.className='section-head';
+ const title=document.createElement('h3');title.textContent=name;
+ const remove=document.createElement('button');remove.type='button';remove.className='danger no-print';remove.textContent='Eliminar sección';
+ remove.addEventListener('click',()=>section.remove());
+ head.append(title,remove);
+ const empty=document.createElement('div');empty.className='empty';empty.textContent='Todavía no hay fotografías en esta sección.';
+ const grid=document.createElement('div');grid.className='photo-grid';
+ const controls=document.createElement('div');controls.className='actions no-print';
+ const camera=document.createElement('button');camera.type='button';camera.textContent='📷 Tomar foto';
+ const upload=document.createElement('button');upload.type='button';upload.className='secondary';upload.textContent='Adjuntar imágenes';
+ const camInput=document.createElement('input');camInput.type='file';camInput.accept='image/*';camInput.capture='environment';camInput.multiple=true;camInput.hidden=true;
+ const fileInput=document.createElement('input');fileInput.type='file';fileInput.accept='image/*';fileInput.multiple=true;fileInput.hidden=true;
+ camera.addEventListener('click',()=>camInput.click());upload.addEventListener('click',()=>fileInput.click());
+ camInput.addEventListener('change',()=>addFiles(camInput.files,grid,empty,camInput));
+ fileInput.addEventListener('change',()=>addFiles(fileInput.files,grid,empty,fileInput));
+ controls.append(camera,upload,camInput,fileInput);
+ section.append(head,empty,grid,controls);sectionsEl.append(section);
+}
+function addFiles(files,grid,empty,input){
+ [...files].forEach(file=>{
+  if(!file.type.startsWith('image/'))return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const card=document.createElement('div');card.className='photo';
+   const img=document.createElement('img');img.src=reader.result;img.alt='Fotografía del despacho';
+   const label=document.createElement('label');label.textContent='Título / descripción';
+   const caption=document.createElement('input');caption.type='text';caption.placeholder='Ej. Vista frontal del contenedor';caption.value=file.name.replace(/\.[^.]+$/,'');
+   const actions=document.createElement('div');actions.className='actions no-print';
+   const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='Eliminar foto';del.addEventListener('click',()=>{card.remove();empty.style.display=grid.children.length?'none':'block';});
+   actions.append(del);card.append(img,label,caption,actions);grid.append(card);empty.style.display='none';
+  };reader.readAsDataURL(file);
+ });input.value='';
+}
+defaultSections.forEach(addSection);
+document.getElementById('addSection').addEventListener('click',()=>{
+ const input=document.getElementById('addSectionName');const name=input.value.trim();
+ if(!name){input.focus();return;}addSection(name);input.value='';
+});
+document.getElementById('makePdf').addEventListener('click',()=>{
+ const n=document.getElementById('dispatchNo').value.trim()||'Sin numero';
+ const safe=n.replace(/[^a-z0-9-_]/gi,'_');
+ const old=document.title;document.title='Registro_Despacho_'+safe;
+ window.print();setTimeout(()=>document.title=old,1000);
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ if(!confirm('¿Deseas limpiar todos los datos y fotografías del formulario?'))return;
+ document.querySelectorAll('main input:not([type=file]),main textarea').forEach(el=>{if(el.id==='dispatchDate')el.value=new Date().toISOString().slice(0,10);else el.value='';});
+ sectionsEl.innerHTML='';sectionCounter=0;defaultSections.forEach(addSection);
+});
+</script>
+</body>
+</html>
